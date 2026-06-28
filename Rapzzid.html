@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAPZZ ID — Official Panel</title>
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-dark: #05080f;
+            --panel-bg: rgba(15, 22, 34, 0.75);
+            --panel-border: rgba(27, 37, 53, 0.8);
+            --accent-red: #ff4a5a;
+            --accent-green: #00ff88;
+            --accent-blue: #38bdf8;
+            --text-main: #f1f5f9;
+            --text-muted: #64748b;
+            --neon-glow: rgba(255, 74, 90, 0.25);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 20px 0;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background Grid Cyber */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(255, 74, 90, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 74, 90, 0.03) 1px, transparent 1px);
+            background-size: 30px 30px;
+            z-index: -1;
+        }
+
+        /* Efek Cahaya Neon Mengambang di Latar Belakang (Biar Tidak Polosan) */
+        .neon-glow-bg {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 74, 90, 0.08) 0%, transparent 70%);
+            top: 10%;
+            left: 20%;
+            z-index: -1;
+            animation: floatGlow 8s infinite alternate ease-in-out;
+        }
+
+        .neon-glow-bg2 {
+            position: fixed;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.06) 0%, transparent 70%);
+            bottom: 15%;
+            right: 15%;
+            z-index: -1;
+            animation: floatGlow 12s infinite alternate-reverse ease-in-out;
+        }
+
+        @keyframes floatGlow {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-30px) scale(1.1); }
+        }
+
+        /* Container Frame Aplikasi */
+        .app-container {
+            width: 100%;
+            max-width: 450px;
+            background: rgba(9, 14, 23, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border: 1px solid var(--panel-border);
+            border-radius: 20px;
+            padding-bottom: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 74, 90, 0.03);
+            overflow: hidden;
+        }
+
+        /* Header Teks Utama */
+        .brand-header-text {
+            text-align: center;
+            padding: 25px 20px 15px 20px;
+        }
+
+        .brand-header-text h1 {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 74, 90, 0.6);
+            display: inline-block;
+            position: relative;
+        }
+
+        .brand-header-text h1::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 10%;
+            width: 80%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-red), transparent);
+        }
+
+        /* TULISAN BERJALAN (Marquee) Ramah & Santun */
+        .marquee-container {
+            background: rgba(255, 74, 90, 0.06);
+            border-top: 1px solid rgba(255, 74, 90, 0.2);
+            border-bottom: 1px solid rgba(255, 74, 90, 0.2);
+            padding: 10px 0;
+            margin: 10px 0 15px 0;
+            overflow: hidden;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+        }
+
+        .marquee-text {
+            display: inline-block;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: #ffe4e6;
+            font-weight: 500;
+            padding-left: 100%;
+            animation: marqueeEffect 25s linear infinite;
+        }
+
+        @keyframes marqueeEffect {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+
+        /* Panel Card Wrapper */
+        .panel-card {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            border-radius: 14px;
+            margin: 12px 15px;
+            padding: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .panel-card:hover {
+            border-color: rgba(255, 74, 90, 0.3);
+            box-shadow: 0 5px 15px rgba(255, 74, 90, 0.05);
+        }
+
+        .panel-card-title {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Service List UI */
+        .services-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .service-row {
+            background: rgba(9, 14, 23, 0.6);
+            border: 1px solid var(--panel-border);
+            border-radius: 10px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: all 0.2s ease;
+        }
+
+        .service-row:hover {
+            border-color: var(--accent-red);
+            background: rgba(255, 74, 90, 0.02);
+            transform: translateX(3px);
+        }
+
+        .service-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .service-left i {
+            color: var(--accent-red);
+            width: 18px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .service-row:hover .service-left i {
+            transform: scale(1.1);
+        }
+
+        .service-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .service-status {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 4px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #94a3b8;
+        }
+
+        .service-status.ready {
+            color: var(--accent-green);
+            background: rgba(0, 255, 136, 0.08);
+            box-shadow: 0 0 5px rgba(0, 255, 136, 0.2);
+        }
+
+        .service-status.stock {
+            color: #ffb84d;
+            background: rgba(255, 184, 77, 0.08);
+        }
+
+        /* Grid Akun Kontak Admin */
+        .sender-type-grid {
+            display: flex;
+            gap: 12px;
+        }
+
+        .sender-box {
+            flex: 1;
+            background: rgba(9, 14, 23, 0.6);
+            border: 1px solid var(--panel-border);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: all 0.2s ease;
+        }
+
+        .sender-box:hover {
+            border-color: var(--accent-blue);
+            background: rgba(56, 189, 248, 0.02);
+            transform: translateY(-2px);
+        }
+
+        .sender-box i {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            display: block;
+            color: var(--accent-blue);
+        }
+
+        .sender-box span {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .sender-box small {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            display: block;
+        }
+
+        /* List Channel */
+        .channel-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .channel-row {
+            background: rgba(9, 14, 23, 0.6);
+            border: 1px solid var(--panel-border);
+            border-radius: 10px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            color: var(--text-main);
+            transition: all 0.2s ease;
+        }
+
+        .channel-row:hover {
+            border-color: var(--accent-green);
+            background: rgba(0, 255, 136, 0.02);
+            transform: translateX(3px);
+        }
+
+        .channel-row i.fa-bullhorn, .channel-row i.fa-circle-info {
+            color: var(--accent-green);
+        }
+
+        .channel-row i.fa-chevron-right {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            transition: transform 0.2s;
+        }
+
+        .channel-row:hover i.fa-chevron-right {
+            transform: translateX(2px);
+            color: var(--accent-green);
+        }
+
+        /* Info Alert / Warning Panel */
+        .info-alert {
+            background: rgba(255, 74, 90, 0.03);
+            border: 1px solid rgba(255, 74, 90, 0.15);
+            border-radius: 10px;
+            padding: 12px;
+            font-size: 0.8rem;
+            color: #fda4af;
+            display: flex;
+            gap: 10px;
+            line-height: 1.4;
+        }
+
+        @media (max-width: 450px) {
+            .app-container { border: none; border-radius: 0; }
+            body { padding: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Efek Floating Ambient Glow (Latar Belakang Hidup) -->
+    <div class="neon-glow-bg"></div>
+    <div class="neon-glow-bg2"></div>
+
+    <div class="app-container">
+        
+        <!-- Header Utama Pengganti Gambar -->
+        <div class="brand-header-text">
+            <h1>RAPZZ ID</h1>
+        </div>
+
+        <!-- TULISAN BERJALAN RAMAH & SANTUN -->
+        <div class="marquee-container">
+            <div class="marquee-text">
+                ✨ Selamat datang di RAPZZ ID! Kenyamanan dan kepuasan Anda adalah prioritas utama kami. Segenap layanan diproses secara jujur, amanah, dan secepat mungkin. Jika ada kendala atau pertanyaan, jangan ragu untuk menyapa kami di room chat, ya! Terima kasih banyak sudah berkunjung, selamat berbelanja! 🙏✨
+            </div>
+        </div>
+
+        <!-- Exclusive Services Section -->
+        <div class="panel-card">
+            <div class="panel-card-title"><i class="fa-solid fa-layer-group"></i> Exclusive Services</div>
+            <div class="services-list">
+                <div class="service-row">
+                    <div class="service-left"><i class="fa-solid fa-folder-closed"></i><span class="service-name">APK BUG SURAXX X RAT</span></div>
+                    <div class="service-status ready">Premium</div>
+                </div>
+                <div class="service-row">
+                    <div class="service-left"><i class="fa-solid fa-folder-closed"></i><span class="service-name">APK BUG TRAPENDEN X RAT</span></div>
+                    <div class="service-status ready">Premium</div>
+                </div>
+                <div class="service-row">
+                    <div class="service-left"><i class="fa-solid fa-unlock-keyhole"></i><span class="service-name">APK JB FULL AKSES</span></div>
+                    <div class="service-status">Full Akses</div>
+                </div>
+                <div class="service-row">
+                    <div class="service-left"><i class="fa-brands fa-whatsapp"></i><span class="service-name">APK FAKE CHAT WHATSAPP</span></div>
+                    <div class="service-status">Tools</div>
+                </div>
+                <div class="service-row">
+                    <div class="service-left"><i class="fa-solid fa-magnifying-glass"></i><span class="service-name">APK CEK BAND</span></div>
+                    <div class="service-status">Tools</div>
+                </div>
+                <div class="service-row">
+                    <div class="service-left"><i class="fa-solid fa-bolt"></i><span class="service-name">JASA BUG</span></div>
+                    <div class="service-status ready">Active</div>
+                </div>
+                <div class="service-row">
+                    <div class="service-left"><i class="fa-solid fa-crosshair"></i><span class="service-name">MURBAND V2</span></div>
+                    <div class="service-status ready">v2.0</div>
+                </div>
+                <div class="service-row">
+                    <div class="service-left"><i class="fa-solid fa-rocket"></i><span class="service-name">SUNTIK ALL SOSMED</span></div>
+                    <div class="service-status">All Sosmed</div>
+                </div>
+                <div class="service-row">
+                    <div class="service-left"><i class="fa-solid fa-crown"></i><span class="service-name">SLOT ADMIN SALURAN</span></div>
+                    <div class="service-status">Slot</div>
+                </div>
+                <div class="service-row">
+                    <div class="service-left"><i class="fa-solid fa-sim-card"></i><span class="service-name">NOKOS</span></div>
+                    <div class="service-status stock">Tergantung Stock</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Real Account Contact Section -->
+        <div class="panel-card">
+            <div class="panel-card-title"><i class="fa-solid fa-user-shield"></i> Contact Real Admin</div>
+            <div class="sender-type-grid">
+                <a href="https://t.me/rapzzscam" target="_blank" class="sender-box global">
+                    <i class="fa-brands fa-telegram"></i>
+                    <span>@rapzzscam</span>
+                    <small>Admin Utama</small>
+                </a>
+                <a href="https://t.me/rapzzid" target="_blank" class="sender-box private">
+                    <i class="fa-brands fa-telegram"></i>
+                    <span>@rapzzid</span>
+                    <small>Admin Backup</small>
+                </a>
+            </div>
+        </div>
+
+        <!-- Real Channel Section -->
+        <div class="panel-card">
+            <div class="panel-card-title"><i class="fa-solid fa-bullhorn"></i> Real Channel</div>
+            <div class="channel-list">
+                <a href="https://t.me/rapzz_id" target="_blank" class="channel-row">
+                    <div class="service-left">
+                        <i class="fa-solid fa-bullhorn"></i>
+                        <span class="service-name">Main Channel</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+                <a href="https://t.me/suraxx_information" target="_blank" class="channel-row">
+                    <div class="service-left">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <span class="service-name">Info &amp; Update</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-right"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Security Notice -->
+        <div class="panel-card" style="background: transparent; border: none; padding-top: 0;">
+            <div class="info-alert">
+                <i class="fa-solid fa-circle-exclamation" style="margin-top: 2px;"></i>
+                <span><strong>Peringatan Keamanan:</strong> Transaksi aman hanya melalui kontak di atas. Waspada terhadap kloningan atau akun palsu yang mengatasnamakan RAPZZ ID!</span>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
